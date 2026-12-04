@@ -1,4 +1,4 @@
-// Genera el sitio: index.html (menú), urgencias.html y rodilla.html. Uso: node build.mjs [carpeta]
+// Genera el sitio: index.html (menú), urgencias.html, rodilla.html y hombro.html. Uso: node build.mjs [carpeta]
 import esbuild from 'esbuild'; import fs from 'node:fs'; import path from 'node:path';
 const OUT = process.argv[2] || '..';
 const f = (w) => fs.readFileSync(`node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-${w}-normal.woff2`).toString('base64');
@@ -14,5 +14,6 @@ const pages = {
   'index.html': fill('src/inicio.html', { '/*FONT*/': FONT }),
   'urgencias.html': fill('src/template.html', { '/*FONT*/': FONT, '/*MESH*/': fs.readFileSync('dist-mesh.b64', 'utf8'), '/*JS*/': await js('src/main.js') }),
   'rodilla.html': fill('src/rodilla/template.html', { '/*FONT*/': FONT, '/*BASE*/': BASE, '/*MESH*/': fs.readFileSync('dist-mesh-rodilla.json', 'utf8'), '/*JS*/': await js('src/rodilla/main.js') }),
+  'hombro.html': fill('src/hombro/template.html', { '/*FONT*/': FONT, '/*BASE*/': BASE, '/*MESH*/': fs.readFileSync('dist-mesh-hombro.json', 'utf8'), '/*JS*/': await js('src/hombro/main.js') }),
 };
 for (const [n, h] of Object.entries(pages)) { fs.writeFileSync(path.join(OUT, n), h); console.log(n, (h.length / 1024) | 0, 'KB'); }
