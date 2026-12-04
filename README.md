@@ -1,8 +1,8 @@
 # Paciente simulado XR
 
-Casos clínicos en 3D para entrenar en el computador, en visores de realidad virtual (Meta Quest) y en teléfonos Android con realidad aumentada. Se abre desde un menú con dos módulos.
+Casos clínicos en 3D para entrenar en el computador, en visores de realidad virtual (Meta Quest) y en teléfonos Android con realidad aumentada. Se abre desde un menú con tres módulos.
 
-![Menú con los módulos de urgencias y musculoesquelético](docs/menu.png)
+![Menú con los módulos de urgencias, rodilla y hombro](docs/menu.png)
 
 > Pacientes ficticios, solo para entrenamiento. No usar para decisiones clínicas reales.
 
@@ -35,6 +35,20 @@ El reloj del caso corre 3 veces más rápido que el real.
 5. **Conducta:** marcas las indicaciones que darías hoy.
 
 La pauta final revisa preguntas clave, banderas rojas, diagnósticos diferenciales examinados, rendimiento de las pruebas, diagnóstico y conducta.
+
+### Musculoesquelético: hombro que no sube tras una caída
+
+![Paciente de pie haciendo el arco doloroso, con las probabilidades de cada hipótesis](docs/hombro.png)
+
+**Jorge Muñoz, 58 años, maestro carpintero.** Hace 3 semanas se cayó de una escalera con el brazo extendido. Llega derivado con el diagnóstico de «tendinitis». Tiene las mismas cinco etapas que el caso de rodilla:
+
+1. **Anamnesis:** eliges hasta 9 de 14 preguntas.
+2. **Hipótesis:** entre rotura del manguito, dolor subacromial, capsulitis adhesiva, fractura, radiculopatía cervical, lesión acromioclavicular y lesión del nervio axilar.
+3. **Examen físico:** eliges hasta 7 de 12 pruebas. Cada una se anima en el hombro derecho del paciente, que está de pie.
+4. **Diagnóstico:** eliges el más probable.
+5. **Conducta:** marcas las indicaciones que darías hoy.
+
+El diagnóstico real es una rotura traumática del manguito rotador. El caso enseña a no quedarse con la etiqueta de derivación y a derivar pronto una rotura traumática en un adulto activo.
 
 ## Cómo usarlo
 
@@ -81,7 +95,20 @@ La evolución del paciente es un modelo didáctico, no un modelo farmacológico 
 
 El estrés en valgo, la aprehensión rotuliana, el test de barrido y los hallazgos de la anamnesis usan valores didácticos aproximados, para que la historia oriente sin resolver el caso por sí sola.
 
-Revisa ambos casos contra tu protocolo local antes de usarlos con estudiantes.
+**Hombro.** Razones de verosimilitud de las pruebas:
+
+| Prueba | Fuente |
+|---|---|
+| Arco doloroso, brazo caído, fuerza en rotación externa | Park HB et al. *J Bone Joint Surg Am* 2005 |
+| Signo de retraso en rotación externa | Hermans J et al. *JAMA* 2013 |
+| Prueba de Jobe | Jain NB et al. *Am J Phys Med Rehabil* 2017 |
+| Signo de Neer | Hegedus EJ et al. *Br J Sports Med* 2012 |
+| Spurling, tensión neural del mediano | Wainner RS et al. *Spine* 2003 |
+| Aducción horizontal cruzada | Chronopoulos E et al. *Am J Sports Med* 2004 |
+
+La rotación externa pasiva, la sensibilidad y contracción del deltoides y los hallazgos de la anamnesis usan valores didácticos aproximados.
+
+Revisa los casos contra tu protocolo local antes de usarlos con estudiantes.
 
 ## Modificar los casos
 
@@ -90,8 +117,8 @@ Cada página es un solo archivo HTML que se genera desde la carpeta `fuente/`. N
 ```bash
 cd fuente
 npm install
-npm run build   # regenera index.html, urgencias.html y rodilla.html
-npm test        # corre escenarios sobre ambos casos
+npm run build   # regenera index.html, urgencias.html, rodilla.html y hombro.html
+npm test        # corre escenarios sobre los tres casos
 ```
 
 | Archivo | Contenido |
@@ -101,6 +128,8 @@ npm test        # corre escenarios sobre ambos casos
 | `fuente/src/main.js` | Escena 3D de urgencias, monitor, sonido y modos VR, AR y pantalla |
 | `fuente/src/rodilla/caso.js` | Caso de rodilla: preguntas, hipótesis, pruebas, conducta y pauta |
 | `fuente/src/rodilla/main.js` | Escena de kinesiología, animación de las pruebas y modos VR, AR y pantalla |
-| `fuente/gen-mesh.mjs`, `fuente/gen-mesh-rodilla.mjs` | Generan el cuerpo de cada paciente (`npm run malla`) |
+| `fuente/src/hombro/caso.js` | Caso de hombro: preguntas, hipótesis, pruebas, conducta y pauta |
+| `fuente/src/hombro/main.js` | Paciente de pie, animación de las pruebas de hombro y modos VR, AR y pantalla |
+| `fuente/gen-mesh.mjs`, `fuente/gen-mesh-rodilla.mjs`, `fuente/gen-mesh-hombro.mjs` | Generan el cuerpo de cada paciente (`npm run malla`) |
 
 Para cambiar la historia o las respuestas, edita `CASE`, `QUESTIONS` o `TESTS` en el archivo del caso y vuelve a ejecutar `npm run build`.

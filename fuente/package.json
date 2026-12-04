@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "malla": "node gen-mesh.mjs && node gen-mesh-rodilla.mjs",
-    "test": "node test-sim.mjs && node test-rodilla.mjs"
+    "malla": "node gen-mesh.mjs && node gen-mesh-rodilla.mjs && node gen-mesh-hombro.mjs",
+    "test": "node test-sim.mjs && node test-rodilla.mjs && node test-hombro.mjs"
   },
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible": "5.1.0",
